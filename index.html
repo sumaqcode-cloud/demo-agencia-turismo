@@ -20,7 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <script src="config/site-config.js" defer></script>
@@ -31,23 +31,16 @@
 <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <div class="topbar">
-        <div class="container topbar-inner">
-            <span>🏔️ Salidas diarias al Colca · recojo en tu hotel</span>
-            <span class="topbar-right"><span>We speak English</span><span class="status" data-open-status></span></span>
-        </div>
-    </div>
-
     <header class="site-header">
         <div class="container header-inner">
             <a href="#inicio" class="brand" aria-label="Sillar Expediciones, ir al inicio">
                 <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
-                    <rect width="48" height="48" rx="12" fill="#2b2a33"/>
-                    <path d="M6 36 18 18l6 8 5-6 13 16z" fill="#f5f1ea"/>
-                    <path d="M18 18l3 4.5-3 1.5-3-1.5z" fill="#e8622c"/>
-                    <circle cx="35" cy="13" r="4" fill="#e9b44c"/>
+                    <rect width="48" height="48" rx="4" fill="#d4a73c"/>
+                    <path d="M6 36 18 18l6 8 5-6 13 16z" fill="#18212e"/>
+                    <path d="M18 18l3 4.5-3 1.5-3-1.5z" fill="#ffffff"/>
+                    <circle cx="35" cy="13" r="4" fill="#ffffff"/>
                 </svg>
-                <span class="brand-text">Sillar<small>expediciones · Arequipa</small></span>
+                <span class="brand-text">Sillar<small>Expediciones</small></span>
             </a>
 
             <nav id="site-nav" class="site-nav" aria-label="Principal">
@@ -55,7 +48,7 @@
                 <a href="#salidas">Próximas salidas</a>
                 <a href="#altura">Antes de viajar</a>
                 <a href="#ubicacion">Oficina</a>
-                <a href="#reserva" class="btn btn-ember nav-cta">Reservar</a>
+                <a href="#reserva" class="btn btn-ichu nav-cta">Reservar</a>
             </nav>
 
             <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">
@@ -68,35 +61,38 @@
     <main id="contenido">
         <!-- HERO -->
         <section class="hero" id="inicio">
-            <div class="hero-sky" aria-hidden="true"></div>
+            <img class="hero-bg" src="assets/img/portada.webp" alt="El volcán Misti detrás de la torre de la Catedral de Arequipa" width="1000" height="884" fetchpriority="high">
             <div class="container hero-inner">
-                <div class="hero-copy reveal">
-                    <p class="kicker">Agencia local · guías arequipeños</p>
-                    <h1>Arequipa empieza donde <em>termina la ciudad.</em></h1>
-                    <p class="hero-lead">Cóndores en el Colca, flamencos en Salinas, la cumbre del Misti al amanecer. Te recogemos en tu hotel y te traemos de vuelta con las mejores fotos de tu viaje.</p>
+                <p class="hero-status"><span class="status" data-open-status></span> Salidas diarias al Colca. Recojo en tu hotel.</p>
+                <h1>Arequipa empieza donde termina la ciudad.</h1>
+                <div class="hero-row">
+                    <p class="hero-lead">Cóndores en el Colca, flamencos en Salinas y la cumbre del Misti al amanecer, con guías de aquí y grupos de máximo 12 personas.</p>
                     <div class="hero-actions">
-                        <a href="#tours" class="btn btn-ember">Ver tours</a>
-                        <a href="#" data-wa="general" class="btn btn-ghost">Consultar por WhatsApp</a>
+                        <a href="#tours" class="btn btn-ichu">Ver los 8 tours</a>
+                        <a href="#" data-wa="general" class="btn btn-line">Consultar por WhatsApp</a>
                     </div>
-                    <ul class="hero-facts">
-                        <li><strong>8</strong><span>rutas</span></li>
-                        <li><strong>Desde S/ 40</strong><span>por persona</span></li>
-                        <li><strong>Máx. 12</strong><span>personas por grupo</span></li>
-                    </ul>
-                </div>
-                <div class="hero-art reveal" aria-hidden="true">
-                    <div class="hero-photo"><img src="assets/img/portada.webp" alt="" width="1000" height="884" fetchpriority="high"></div>
-                    <div class="hero-badge"><span>Misti</span><strong>5,822 m</strong></div>
                 </div>
             </div>
+            <figure class="perfil" aria-label="Altura de los destinos: Arequipa 2,335 m, Valle del Colca 3,635 m, Laguna de Salinas 4,300 m, Mirador Patapampa 4,910 m y volcán Misti 5,822 m">
+                <svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="perfil-area" d="M0 120V96L120 92 220 94 300 70 380 74 470 48 560 52 650 40 740 30 820 36 900 18 980 26 1060 8 1130 14 1200 20V120Z"/>
+                    <path class="perfil-line" d="M0 96L120 92 220 94 300 70 380 74 470 48 560 52 650 40 740 30 820 36 900 18 980 26 1060 8 1130 14 1200 20"/>
+                </svg>
+                <ol class="perfil-puntos">
+                    <li style="--x:6%;--y:76%"><strong>2,335 m</strong>Arequipa</li>
+                    <li style="--x:31%;--y:56%"><strong>3,635 m</strong>Valle del Colca</li>
+                    <li style="--x:54%;--y:36%"><strong>4,300 m</strong>Salinas</li>
+                    <li style="--x:75%;--y:20%"><strong>4,910 m</strong>Patapampa</li>
+                    <li style="--x:88%;--y:2%"><strong>5,822 m</strong>Misti</li>
+                </ol>
+            </figure>
         </section>
 
         <!-- TOURS -->
         <section class="section tours" id="tours">
             <div class="container">
                 <div class="section-head reveal">
-                    <p class="kicker">Nuestros tours</p>
-                    <h2>Elige tu próxima <em>aventura</em></h2>
+                    <h2>Tours desde Arequipa</h2>
                     <p class="section-sub">Precios por persona. Todos incluyen guía local; el boleto turístico del Colca y las entradas a reservas se pagan allá.</p>
                 </div>
                 <div class="filters reveal" role="tablist" aria-label="Filtrar tours" data-filters>
@@ -114,9 +110,8 @@
         <section class="section salidas" id="salidas">
             <div class="container">
                 <div class="section-head reveal">
-                    <p class="kicker kicker-light">Próximas salidas</p>
-                    <h2>¿Cuándo <em>sales?</em></h2>
-                    <p class="section-sub">Elige el día y mira qué tours salen y cuántos cupos quedan. Toca uno y lo dejamos listo en tu reserva.</p>
+                    <h2>Próximas salidas</h2>
+                    <p class="section-sub">Elige el día para ver qué sale y cuántos cupos quedan. Toca «Elegir» y lo pasamos a tu reserva.</p>
                 </div>
                 <div class="days reveal" role="tablist" aria-label="Días" data-days></div>
                 <ul class="departures reveal" data-departures aria-live="polite"></ul>
@@ -127,18 +122,17 @@
         <section class="section reserva" id="reserva">
             <div class="container reserva-inner">
                 <div class="reserva-copy reveal">
-                    <p class="kicker">Reserva</p>
-                    <h2>Separa tu cupo en <em>2 minutos</em></h2>
+                    <h2>Separa tu cupo</h2>
                     <p class="section-sub">Llena los datos y te llega todo armado por WhatsApp. Confirmamos tu cupo y te enviamos los datos para el adelanto.</p>
                     <ul class="trust">
-                        <li>✓ Reservas con 30% de adelanto (Yape, Plin o transferencia)</li>
-                        <li>✓ Cambio de fecha sin costo hasta 24 h antes</li>
-                        <li>✓ Grupos privados y tours a medida</li>
+                        <li>Separas con el 30% por Yape, Plin o transferencia</li>
+                        <li>Cambias la fecha gratis hasta 24 h antes</li>
+                        <li>Armamos tours privados para grupos</li>
                     </ul>
-                    <a href="#" data-wa="custom" class="link-arrow">¿Viajas en grupo? Armamos un tour a medida →</a>
+                    <a href="#" data-wa="custom" class="link-arrow">Pedir un tour privado</a>
                     <figure class="reserva-photo">
                         <img src="assets/img/yanahuara.webp" alt="El Misti visto desde los arcos de sillar del mirador de Yanahuara" loading="lazy" width="900" height="600">
-                        <figcaption>Mirador de Yanahuara · parada del city tour</figcaption>
+                        <figcaption>El Misti desde el mirador de Yanahuara, parada del city tour</figcaption>
                     </figure>
                 </div>
 
@@ -181,7 +175,7 @@
                         <strong data-total>S/ 0.00</strong>
                         <small data-total-note></small>
                     </div>
-                    <button type="submit" class="btn btn-ember btn-block">Reservar por WhatsApp</button>
+                    <button type="submit" class="btn btn-noche btn-block">Reservar por WhatsApp</button>
                     <p class="form-status" role="status"></p>
                 </form>
             </div>
@@ -191,18 +185,17 @@
         <section class="section altura" id="altura">
             <div class="container">
                 <div class="section-head reveal">
-                    <p class="kicker">Antes de viajar</p>
-                    <h2>La altura no es broma: <em>prepárate bien</em></h2>
+                    <h2>Antes de subir</h2>
                     <p class="section-sub">El Colca pasa los 4,900 m. Con estos consejos lo disfrutas sin soroche.</p>
                 </div>
                 <div class="tips">
-                    <article class="tip reveal"><span class="tip-ico">💧</span><h3>Hidrátate</h3><p>Toma agua desde el día anterior. Un mate de coca en el camino ayuda.</p></article>
-                    <article class="tip reveal"><span class="tip-ico">🥗</span><h3>Come ligero</h3><p>La noche antes, cena liviano y evita el alcohol.</p></article>
-                    <article class="tip reveal"><span class="tip-ico">🧥</span><h3>Ropa en capas</h3><p>En la madrugada hace frío y al mediodía quema el sol. Casaca, gorro y bloqueador.</p></article>
-                    <article class="tip reveal"><span class="tip-ico">💵</span><h3>Lleva efectivo</h3><p>Para el boleto turístico, baños termales y artesanías en los pueblos.</p></article>
+                    <article class="tip reveal"><h3>Hidrátate desde el día anterior</h3><p>Agua y, en el camino, un mate de coca.</p></article>
+                    <article class="tip reveal"><h3>Cena ligero</h3><p>La noche antes, comida liviana y nada de alcohol.</p></article>
+                    <article class="tip reveal"><h3>Ropa en capas</h3><p>De madrugada hace frío y al mediodía quema el sol: casaca, gorro y bloqueador.</p></article>
+                    <article class="tip reveal"><h3>Lleva efectivo</h3><p>Para el boleto turístico, los baños termales y las artesanías.</p></article>
                 </div>
                 <details class="checklist reveal">
-                    <summary>Lista para tu mochila (toca para ver)</summary>
+                    <summary>Qué llevar en la mochila</summary>
                     <ul>
                         <li>Documento de identidad o pasaporte</li>
                         <li>Casaca abrigadora y polo de manga larga</li>
@@ -219,8 +212,7 @@
         <section class="section faq" id="preguntas">
             <div class="container faq-inner">
                 <div class="reveal">
-                    <p class="kicker">Preguntas frecuentes</p>
-                    <h2>Lo que todos <em>preguntan</em></h2>
+                    <h2>Preguntas frecuentes</h2>
                 </div>
                 <div class="faq-list reveal">
                     <details><summary>¿Me recogen en mi hotel?</summary><p>Sí, en todos los tours fuera de la ciudad te recogemos en hoteles del Cercado, Yanahuara y Cayma. Te confirmamos la hora exacta un día antes.</p></details>
@@ -236,17 +228,16 @@
         <section class="section ubicacion" id="ubicacion">
             <div class="container loc-grid">
                 <div class="loc-info reveal">
-                    <p class="kicker">Cómo llegar</p>
-                    <h2>Nuestra oficina, a <em>una cuadra</em> de la Plaza</h2>
+                    <h2>La oficina, a una cuadra de la Plaza</h2>
                     <p class="section-sub">Pasa a conocernos, resolvemos tus dudas y te ayudamos a armar tu itinerario.</p>
                     <ul class="loc-list">
-                        <li><span class="loc-ico">📍</span><div><strong>Dirección</strong><span><span data-config="address">Calle Jerusalén 210, Cercado</span>, <span data-config="city">Arequipa</span></span></div></li>
-                        <li><span class="loc-ico">🕒</span><div><strong>Horario de atención</strong><ul class="schedule" data-schedule></ul></div></li>
-                        <li><span class="loc-ico">🚐</span><div><strong>Recojo</strong><span>Gratis en hoteles del Cercado, Yanahuara y Cayma</span></div></li>
+                        <li><div><strong>Dirección</strong><span><span data-config="address">Calle Jerusalén 210, Cercado</span>, <span data-config="city">Arequipa</span></span></div></li>
+                        <li><div><strong>Horario de atención</strong><ul class="schedule" data-schedule></ul></div></li>
+                        <li><div><strong>Recojo</strong><span>Gratis en hoteles del Cercado, Yanahuara y Cayma</span></div></li>
                     </ul>
                     <div class="loc-actions">
-                        <a href="#" data-map-link class="btn btn-dark">Cómo llegar</a>
-                        <a href="#" data-wa="general" class="btn btn-outline">Escríbenos</a>
+                        <a href="#" data-map-link class="btn btn-noche">Cómo llegar</a>
+                        <a href="#" data-wa="general" class="btn btn-line-dark">Escríbenos</a>
                     </div>
                 </div>
                 <div class="loc-map reveal">
@@ -259,7 +250,7 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <div>
-                <span class="brand-text brand-text-light">Sillar<small>expediciones · Arequipa</small></span>
+                <span class="brand-text brand-text-light">Sillar<small>Expediciones</small></span>
                 <p class="footer-tag" data-config="tagline">Tours y aventura desde Arequipa, con guías de aquí.</p>
             </div>
             <div class="footer-links">

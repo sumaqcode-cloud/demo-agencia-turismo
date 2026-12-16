@@ -64,8 +64,14 @@
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
     });
+    // El mapa se carga solo cuando el cliente se acerca a esa sección
     document.querySelectorAll('iframe[data-map-embed]').forEach(function (f) {
-        f.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(cfg.address + ', ' + cfg.city) + '&z=16&output=embed';
+        var url = 'https://maps.google.com/maps?q=' + encodeURIComponent(cfg.address + ', ' + cfg.city) + '&z=16&output=embed';
+        if (!('IntersectionObserver' in window)) { f.src = url; return; }
+        var io = new IntersectionObserver(function (es) {
+            if (es[0].isIntersecting) { f.src = url; io.disconnect(); }
+        }, { rootMargin: '400px 0px' });
+        io.observe(f);
     });
 
     /* ---------- Horarios ---------- */

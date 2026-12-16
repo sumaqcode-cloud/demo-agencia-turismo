@@ -63,12 +63,12 @@
                 '<p>' + SC.esc(t.text) + '</p>' +
                 '<ul class="tour-meta">' +
                 '<li><span class="lvl lvl-' + t.level + '" aria-hidden="true"><i></i><i></i><i></i></span>' + LEVEL[t.level] + '</li>' +
-                '<li>⛰️ ' + SC.esc(t.altitude) + '</li>' +
-                '<li>🕒 ' + SC.esc(t.start) + '</li>' +
+                '<li>Hasta ' + SC.esc(t.altitude) + '</li>' +
+                '<li>Sale ' + SC.esc(t.start) + '</li>' +
                 '</ul>' +
                 '<ul class="tour-inc">' + t.includes.map(function (i) { return '<li>' + SC.esc(i) + '</li>'; }).join('') + '</ul>' +
-                '<div class="tour-foot"><div class="price"><small>desde</small> <strong>' + money(t.price) + '</strong> <small>por persona</small></div>' +
-                '<button type="button" class="btn btn-ember btn-sm" data-book="' + t.id + '">Reservar</button></div>' +
+                '<div class="tour-foot"><div class="price"><strong>' + money(t.price) + '</strong> <small>por persona</small></div>' +
+                '<button type="button" class="btn btn-noche btn-sm" data-book="' + t.id + '">Reservar</button></div>' +
                 '</div></article>';
         }).join('');
         SC.observeReveal(grid);
@@ -92,6 +92,15 @@
         for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
         return h % (cfg.maxGroup || 12);
     }
+    // "9:00 a.m. o 2:00 p.m. (recojo)" -> "09:00 / 14:00", como en un tablero de salidas
+    function hora(s) {
+        return s.split(' (')[0].split(' o ').map(function (x) {
+            var m = x.match(/(\d+):(\d+)\s*(a|p)/i);
+            if (!m) return x;
+            var h = +m[1] % 12 + (m[3].toLowerCase() === 'p' ? 12 : 0);
+            return pad(h) + ':' + m[2];
+        }).join(' / ');
+    }
     var daysBox = document.querySelector('[data-days]');
     var depBox = document.querySelector('[data-departures]');
     var week = [];
@@ -106,7 +115,7 @@
             var state = n === 0 ? 'full' : n <= 3 ? 'low' : 'ok';
             var label = n === 0 ? 'Completo' : n <= 3 ? '¡Quedan ' + n + '!' : n + ' cupos';
             return '<li class="dep dep-' + state + '">' +
-                '<span class="dep-time">' + SC.esc(t.start.split(' (')[0]) + '</span>' +
+                '<span class="dep-time">' + SC.esc(hora(t.start)) + '</span>' +
                 '<span class="dep-name">' + SC.esc(t.name) + '<small>' + SC.esc(t.length) + ' · ' + money(t.price) + '</small></span>' +
                 '<span class="dep-seats">' + label + '</span>' +
                 (n === 0 ? '<span class="dep-btn is-off">Sin cupos</span>' :
