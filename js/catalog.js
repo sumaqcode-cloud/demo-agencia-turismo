@@ -57,7 +57,7 @@
         var list = tours.filter(function (t) { return filter === 'all' || t.cat === filter; });
         grid.innerHTML = list.map(function (t) {
             return '<article class="tour reveal">' +
-                '<div class="tour-art">' + art(t.art) + '<span class="tour-length">' + SC.esc(t.length) + '</span></div>' +
+                '<div class="tour-art">' + (t.photo ? '<img src="' + SC.esc(t.photo) + '" alt="' + SC.esc(t.name) + '" loading="lazy" width="800" height="480">' : art(t.art)) + '<span class="tour-length">' + SC.esc(t.length) + '</span></div>' +
                 '<div class="tour-body">' +
                 '<h3>' + SC.esc(t.name) + '</h3>' +
                 '<p>' + SC.esc(t.text) + '</p>' +
